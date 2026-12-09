@@ -1,0 +1,28 @@
+{
+  "employees": [
+    {
+      "id": "E001",
+      "name": "Jordan Lee",
+      "department": "Engineering",
+      "status": "Active"
+    },
+    {
+      "id": "E002",
+      "name": "Sam Rivera",
+      "department": "Operations",
+      "status": "On leave"
+    },
+    {
+      "id": "E003",
+      "name": "Alex Morgan",
+      "department": "Engineering",
+      "status": "Inactive"
+    },
+    {
+      "id": "E004",
+      "name": "Taylor Brooks",
+      "department": "Finance",
+      "status": "Active"
+    }
+  ]
+}

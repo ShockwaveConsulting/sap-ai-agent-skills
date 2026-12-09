@@ -1,0 +1,53 @@
+<mvc:View
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  controllerName="employee.search.controller.EmployeeSearch"
+  displayBlock="true">
+  <VBox id="employeeContent" class="sapUiResponsiveContentPadding">
+    <Title id="employeePageTitle" text="{i18n>pageTitle}" level="H1" class="sapUiSmallMarginBottom" />
+    <MessageStrip id="demoNotice" text="{i18n>demoNotice}" showIcon="true" />
+    <FlexBox id="employeeFilters" wrap="Wrap">
+      <VBox id="searchGroup" class="sapUiSmallMarginEnd sapUiTinyMarginTop">
+        <Label id="searchLabel" text="{i18n>searchLabel}" labelFor="employeeSearch" />
+        <SearchField id="employeeSearch" search=".onFilter" />
+      </VBox>
+      <VBox id="departmentGroup" class="sapUiSmallMarginEnd sapUiTinyMarginTop">
+        <Label id="departmentLabel" text="{i18n>department}" labelFor="departmentFilter" />
+        <Input id="departmentFilter" submit=".onFilter" change=".onFilter" />
+      </VBox>
+      <VBox id="statusGroup" class="sapUiSmallMarginEnd sapUiTinyMarginTop">
+        <Label id="statusLabel" text="{i18n>status}" labelFor="statusFilter" />
+        <Input id="statusFilter" submit=".onFilter" change=".onFilter" />
+      </VBox>
+      <Button id="clearFilters" text="{i18n>clearFilters}" press=".onClearFilters"
+        class="sapUiTinyMarginTop">
+        <layoutData><FlexItemData alignSelf="End" /></layoutData>
+      </Button>
+    </FlexBox>
+    <Table id="employeeTable" class="sapUiSmallMarginTop"
+      items="{path: 'employees>/employees', templateShareable: false}" autoPopinMode="true"
+      noDataText="{i18n>noEmployees}" ariaLabelledBy="tableTitle">
+      <headerToolbar>
+        <Toolbar id="tableToolbar">
+          <Title id="tableTitle" text="{i18n>tableTitle}" />
+        </Toolbar>
+      </headerToolbar>
+      <columns>
+        <Column id="idColumn" importance="High"><Text text="{i18n>employeeId}" /></Column>
+        <Column id="nameColumn" importance="High"><Text text="{i18n>employeeName}" /></Column>
+        <Column id="departmentColumn" importance="Medium"><Text text="{i18n>department}" /></Column>
+        <Column id="statusColumn" importance="Low"><Text text="{i18n>status}" /></Column>
+      </columns>
+      <items>
+        <ColumnListItem id="employeeRow">
+          <cells>
+            <Text text="{employees>id}" />
+            <Text text="{employees>name}" />
+            <Text text="{employees>department}" />
+            <Text text="{employees>status}" />
+          </cells>
+        </ColumnListItem>
+      </items>
+    </Table>
+  </VBox>
+</mvc:View>
